@@ -28,9 +28,9 @@
       <p>Ana ekran ve Kilit Ekranı widget'ı, sıradaki durağını gösterebilmek için bu verilerin küçük bir özetini cihazdaki paylaşımlı uygulama alanında (App Group) tutar. Bu özet de cihazdan çıkmaz.</p>
 
       <h2>2. Hesap ve bulut senkronizasyonu (isteğe bağlı)</h2>
-      <p>Rotalarını cihazların arasında senkronize etmek istersen <strong>e-posta ve şifre</strong> ya da <strong>Apple ile Giriş Yap</strong> ile hesap açabilirsin. Hesap açarken Kullanım Koşulları'nı kabul etmen ve verilerin yurt dışına aktarılmasına ayrıca açık rıza vermen istenir; ikisi de varsayılan olarak kapalıdır. Hesap açtığında:</p>
+      <p>Rotalarını cihazların arasında senkronize etmek istersen <strong>e-posta ve şifre</strong>, <strong>Apple ile Giriş Yap</strong> ya da <strong>Google ile Giriş Yap</strong> ile hesap açabilirsin. Hesap açarken Kullanım Koşulları'nı kabul etmen ve verilerin yurt dışına aktarılmasına ayrıca açık rıza vermen istenir; ikisi de varsayılan olarak kapalıdır. Hesap açtığında:</p>
       <ul>
-        <li><strong>Google Firebase Authentication</strong>'da e-posta adresin, isteğe bağlı görünen adın, kullanıcı kimliğin (UID) ve giriş yöntemin saklanır. Şifren Rotacım tarafından görülmez; Firebase tarafından güvenli biçimde işlenir. Apple ile girişte Apple'ın sağladığı (gizlenmiş olabilen) e-posta adresi kullanılır.</li>
+        <li><strong>Google Firebase Authentication</strong>'da e-posta adresin, isteğe bağlı görünen adın, kullanıcı kimliğin (UID) ve giriş yöntemin saklanır. Şifren Rotacım tarafından görülmez; Firebase tarafından güvenli biçimde işlenir. Apple ile girişte Apple'ın sağladığı (gizlenmiş olabilen) e-posta adresi kullanılır. Google ile girişte Google, Google hesabının adını, e-posta adresini ve profil kimliğini paylaşır; Rotacım başka bir Google verisine (Drive, Gmail, kişiler vb.) erişim istemez.</li>
         <li><strong>Google Cloud Firestore</strong>'da gezilerin, durakların, notların, bütçe ve harcama kayıtların, son güncellenme zamanlarıyla birlikte hesabına bağlı olarak saklanır. Silinen bir gezinin yalnızca kimliği ve silinme zamanı, diğer cihazlarının da onu silebilmesi için tutulur.</li>
         <li>Verdiğin onayların kanıtı (metin sürümü ve tarih) hesabında saklanır.</li>
         <li>Misafirken oluşturduğun geziler, giriş yaptığında hesabına aktarılır.</li>
@@ -65,7 +65,7 @@
 
       <h2>6. Verilerini silme</h2>
       <ul>
-        <li><strong>Hesabını silme:</strong> <strong>Ayarlar → Hesap → Hesabı Kalıcı Olarak Sil</strong> ile hesabını, buluttaki tüm gezilerini ve onay kayıtlarını kalıcı olarak silebilirsin. Bu cihazdaki geziler, widget özeti ve bekleyen hatırlatmalar da temizlenir; Apple ile giriş yaptıysan Rotacım'ın Apple hesabına erişimi iptal edilir. İşlem geri alınamaz.</li>
+        <li><strong>Hesabını silme:</strong> <strong>Ayarlar → Hesap → Hesabı Kalıcı Olarak Sil</strong> ile hesabını, buluttaki tüm gezilerini ve onay kayıtlarını kalıcı olarak silebilirsin. Bu cihazdaki geziler, widget özeti ve bekleyen hatırlatmalar da temizlenir; Apple ile giriş yaptıysan Rotacım'ın Apple hesabına, Google ile giriş yaptıysan Google hesabına erişimi iptal edilir. İşlem geri alınamaz.</li>
         <li>Bir durağı veya geziyi uygulama içinden silebilirsin; giriş yaptıysan diğer cihazlarından da silinir.</li>
         <li>Uygulamayı cihazdan kaldırdığında cihazdaki tüm gezi verileri ve widget özeti silinir; hesabın ve buluttaki verilerin ise hesabını silene kadar kalır.</li>
         <li>Yapay zekâ isteklerinde Rotacım tarafından saklanan bir kopya yoktur; Google tarafındaki işleme için yukarıdaki Google bağlantılarına bakabilirsin.</li>
@@ -91,9 +91,9 @@
       <p>The Home Screen and Lock Screen widget keeps a small summary of this data in a shared app container on the device (App Group) so it can show your next stop. This summary never leaves the device either.</p>
 
       <h2>2. Account and cloud sync (optional)</h2>
-      <p>If you want to sync your trips across devices, you can create an account with <strong>email and password</strong> or <strong>Sign in with Apple</strong>. When creating it, you're asked to accept the Terms of Service and, separately, to give explicit consent to the transfer of your data abroad; both start switched off. With an account:</p>
+      <p>If you want to sync your trips across devices, you can create an account with <strong>email and password</strong>, <strong>Sign in with Apple</strong> or <strong>Sign in with Google</strong>. When creating it, you're asked to accept the Terms of Service and, separately, to give explicit consent to the transfer of your data abroad; both start switched off. With an account:</p>
       <ul>
-        <li><strong>Google Firebase Authentication</strong> stores your email address, optional display name, user ID (UID) and sign-in method. Rotacım never sees your password; Firebase handles it securely. With Sign in with Apple, the email Apple provides is used, which may be a private relay address.</li>
+        <li><strong>Google Firebase Authentication</strong> stores your email address, optional display name, user ID (UID) and sign-in method. Rotacım never sees your password; Firebase handles it securely. With Sign in with Apple, the email Apple provides is used, which may be a private relay address. With Sign in with Google, Google shares your Google Account's name, email address and profile ID; Rotacım asks for no other Google data (Drive, Gmail, contacts, etc.).</li>
         <li><strong>Google Cloud Firestore</strong> stores your trips, stops, notes, budget and expense records with their last-updated times, linked to your account. For a deleted trip only its ID and deletion time are kept, so your other devices can delete it too.</li>
         <li>Proof of the agreements you gave (text version and date) is stored with your account.</li>
         <li>Trips you created as a guest move into your account when you sign in.</li>
@@ -128,7 +128,7 @@
 
       <h2>6. Deleting your data</h2>
       <ul>
-        <li><strong>Deleting your account:</strong> under <strong>Settings → Account → Delete Account Permanently</strong> you can permanently delete your account, all your trips in the cloud and your consent records. The trips, widget summary and pending reminders on the device are cleared too, and if you used Sign in with Apple, Rotacım's access to your Apple Account is revoked. This can't be undone.</li>
+        <li><strong>Deleting your account:</strong> under <strong>Settings → Account → Delete Account Permanently</strong> you can permanently delete your account, all your trips in the cloud and your consent records. The trips, widget summary and pending reminders on the device are cleared too, and if you used Sign in with Apple or Sign in with Google, Rotacım's access to your Apple Account or Google Account is revoked. This can't be undone.</li>
         <li>You can delete a stop or a trip inside the app; if you're signed in, it is deleted from your other devices too.</li>
         <li>Deleting the app removes all trip data and the widget summary from the device; your account and cloud data remain until you delete your account.</li>
         <li>Rotacım keeps no copy of AI requests; for processing on Google's side, see the Google links above.</li>
