@@ -19,15 +19,27 @@
   <main>
     <article id="tr" lang="tr">
       <h1>Gizlilik Politikası</h1>
-      <p class="meta">Son güncelleme: 3 Aralık 2026</p>
+      <p class="meta">Son güncelleme: 4 Aralık 2026</p>
 
-      <p>Rotacım, gezi, rota ve günlük aktivite planlamanı kolaylaştıran bir iOS uygulamasıdır. Bu politika, uygulamanın hangi verileri nerede işlediğini açıklar. Kısaca: <strong>hesap yok, reklam yok, kullanıcı takibi yok</strong>; planların cihazında kalır.</p>
+      <p>Rotacım, gezi, rota ve günlük aktivite planlamanı kolaylaştıran bir iOS uygulamasıdır. Bu politika, uygulamanın hangi verileri nerede işlediğini açıklar. Kısaca: <strong>hesap isteğe bağlı, reklam yok, kullanıcı takibi yok</strong>. Misafir modunda planların yalnızca cihazında kalır; hesap açarsan cihazların arasında senkronize edilir.</p>
 
-      <h2>1. Cihazında saklanan veriler</h2>
-      <p>Oluşturduğun geziler, duraklar, notlar, bütçe ve harcama bilgileri yalnızca cihazında, uygulamanın Core Data veritabanında saklanır. Rotacım bu verileri kendi sunucularına göndermez; Rotacım'ın bir sunucusu veya kullanıcı hesabı yoktur.</p>
+      <h2>1. Misafir modu: cihazında saklanan veriler</h2>
+      <p>Hesap açmadan <strong>Misafir Olarak Devam Et</strong> dersen oluşturduğun geziler, duraklar, notlar, bütçe ve harcama bilgileri yalnızca cihazında, uygulamanın Core Data veritabanında saklanır. Misafir modunda hiçbir hesap (anonim hesap dahil) oluşturulmaz ve gezi verilerin bir sunucuya gönderilmez.</p>
       <p>Ana ekran ve Kilit Ekranı widget'ı, sıradaki durağını gösterebilmek için bu verilerin küçük bir özetini cihazdaki paylaşımlı uygulama alanında (App Group) tutar. Bu özet de cihazdan çıkmaz.</p>
 
-      <h2>2. Yapay zekâ ile rota taslağı (isteğe bağlı)</h2>
+      <h2>2. Hesap ve bulut senkronizasyonu (isteğe bağlı)</h2>
+      <p>Rotalarını cihazların arasında senkronize etmek istersen <strong>e-posta ve şifre</strong> ya da <strong>Apple ile Giriş Yap</strong> ile hesap açabilirsin. Hesap açarken Kullanım Koşulları'nı kabul etmen ve verilerin yurt dışına aktarılmasına ayrıca açık rıza vermen istenir; ikisi de varsayılan olarak kapalıdır. Hesap açtığında:</p>
+      <ul>
+        <li><strong>Google Firebase Authentication</strong>'da e-posta adresin, isteğe bağlı görünen adın, kullanıcı kimliğin (UID) ve giriş yöntemin saklanır. Şifren Rotacım tarafından görülmez; Firebase tarafından güvenli biçimde işlenir. Apple ile girişte Apple'ın sağladığı (gizlenmiş olabilen) e-posta adresi kullanılır.</li>
+        <li><strong>Google Cloud Firestore</strong>'da gezilerin, durakların, notların, bütçe ve harcama kayıtların, son güncellenme zamanlarıyla birlikte hesabına bağlı olarak saklanır. Silinen bir gezinin yalnızca kimliği ve silinme zamanı, diğer cihazlarının da onu silebilmesi için tutulur.</li>
+        <li>Verdiğin onayların kanıtı (metin sürümü ve tarih) hesabında saklanır.</li>
+        <li>Misafirken oluşturduğun geziler, giriş yaptığında hesabına aktarılır.</li>
+        <li>Güvenlik kuralları, her kullanıcının yalnızca kendi verilerine erişebilmesini sağlar. İstekler App Check ile doğrulanır.</li>
+        <li>Çıkış yaptığında hesabının gezileri bu cihazdan kaldırılır; hesabında kalır.</li>
+      </ul>
+      <p>Bu hizmetlerin sunucuları Türkiye dışındadır. Yurt dışına aktarım ve hakların için <a href="./kvkk.html">KVKK Aydınlatma Metni</a>'ne bakabilirsin.</p>
+
+      <h2>3. Yapay zekâ ile rota taslağı (isteğe bağlı)</h2>
       <p>Yapay zekâ ile rota veya gün planı oluşturma isteğe bağlıdır ve ilk kullanımda <strong>açık onayın</strong> istenir. Onay verirsen yalnızca taslak için gereken gezi bilgileri, Google'ın <strong>Firebase AI Logic</strong> hizmeti üzerinden <strong>Gemini</strong> modeline gönderilir:</p>
       <ul>
         <li>gidilecek yer ve şehirler, tarihler,</li>
@@ -38,45 +50,59 @@
       <p>Firebase, isteklerin gerçek Rotacım uygulamasından geldiğini doğrulamak için Apple App Attest tabanlı <strong>App Check</strong> belirteçleri ve teknik bir kurulum tanımlayıcısı kullanır. Google bu verileri kendi koşulları kapsamında işler: <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>, <a href="https://ai.google.dev/gemini-api/terms">Gemini API Ek Hizmet Şartları</a>, <a href="https://firebase.google.com/support/privacy">Firebase'de gizlilik ve güvenlik</a>.</p>
       <p>Onayını istediğin zaman <strong>Ayarlar → Gizlilik → Yapay Zekâ Veri Paylaşımı</strong> anahtarından geri çekebilirsin. Geri çektiğinde yeni bir istek gönderilmez; bir sonraki kullanımda onayın yeniden sorulur. Yapay zekâ olmadan tüm planlama özellikleri çalışmaya devam eder.</p>
 
-      <h2>3. Apple hizmetleri</h2>
+      <h2>4. Apple hizmetleri</h2>
       <ul>
         <li><strong>Apple Haritalar (MapKit):</strong> yer araması, adres bulma, durak doğrulama ve duraklar arası yol süresi için arama metni ve koordinatlar Apple'a gönderilir.</li>
         <li><strong>Apple Hava Durumu (WeatherKit):</strong> önümüzdeki 10 gün içindeki günler için, o günün ilk durağının yaklaşık (yuvarlanmış) konumu Apple'a gönderilir.</li>
         <li><strong>Konum:</strong> izin verirsen konumun yalnızca haritada nerede olduğunu göstermek için cihazda kullanılır; Rotacım konumunu kaydetmez veya paylaşmaz.</li>
         <li><strong>Bildirimler:</strong> durak hatırlatmaları cihazda yerel bildirim olarak planlanır; bir sunucuya gönderilmez.</li>
+        <li><strong>Apple ile Giriş Yap:</strong> kullanırsan kimlik doğrulama Apple üzerinden yapılır; Apple adını ve e-postanı (istersen gizleyerek) paylaşır.</li>
       </ul>
       <p>Bu veriler <a href="https://www.apple.com/legal/privacy/">Apple Gizlilik Politikası</a> kapsamında işlenir.</p>
 
-      <h2>4. Takip, reklam ve analiz</h2>
+      <h2>5. Takip, reklam ve analiz</h2>
       <p>Rotacım reklam göstermez, reklam kimliğini (IDFA) kullanmaz, seni başka şirketlerin uygulama veya web sitelerinde takip etmez ve üçüncü taraf analiz aracı içermez. Verilerin satılmaz.</p>
 
-      <h2>5. Verilerini silme</h2>
+      <h2>6. Verilerini silme</h2>
       <ul>
-        <li>Bir durağı veya geziyi uygulama içinden silebilirsin; silinen veri cihazdan kaldırılır.</li>
-        <li>Uygulamayı cihazdan kaldırdığında tüm gezi verileri ve widget özeti de silinir.</li>
+        <li><strong>Hesabını silme:</strong> <strong>Ayarlar → Hesap → Hesabı Kalıcı Olarak Sil</strong> ile hesabını, buluttaki tüm gezilerini ve onay kayıtlarını kalıcı olarak silebilirsin. Bu cihazdaki geziler, widget özeti ve bekleyen hatırlatmalar da temizlenir; Apple ile giriş yaptıysan Rotacım'ın Apple hesabına erişimi iptal edilir. İşlem geri alınamaz.</li>
+        <li>Bir durağı veya geziyi uygulama içinden silebilirsin; giriş yaptıysan diğer cihazlarından da silinir.</li>
+        <li>Uygulamayı cihazdan kaldırdığında cihazdaki tüm gezi verileri ve widget özeti silinir; hesabın ve buluttaki verilerin ise hesabını silene kadar kalır.</li>
         <li>Yapay zekâ isteklerinde Rotacım tarafından saklanan bir kopya yoktur; Google tarafındaki işleme için yukarıdaki Google bağlantılarına bakabilirsin.</li>
       </ul>
 
-      <h2>6. Çocuklar</h2>
+      <h2>7. Çocuklar</h2>
       <p>Rotacım çocuklara yönelik değildir ve bilerek çocuklardan kişisel veri toplamaz.</p>
 
-      <h2>7. Değişiklikler ve iletişim</h2>
-      <p>Bu politika değişirse güncel sürüm bu sayfada yayımlanır ve üstteki tarih güncellenir. Soruların için <a href="mailto:gokceemirhan24@gmail.com">gokceemirhan24@gmail.com</a> adresinden bize yazabilir veya <a href="./support.html">Destek</a> sayfasına göz atabilirsin.</p>
+      <h2>8. Değişiklikler ve iletişim</h2>
+      <p>Bu politika değişirse güncel sürüm bu sayfada yayımlanır ve üstteki tarih güncellenir. Soruların için <a href="mailto:gokceemirhan24@gmail.com">gokceemirhan24@gmail.com</a> adresinden bize yazabilir veya <a href="./support.html">Destek</a> sayfasına göz atabilirsin. Ayrıca bkz. <a href="./terms.html">Kullanım Koşulları</a> ve <a href="./kvkk.html">KVKK Aydınlatma Metni</a>.</p>
     </article>
 
     <hr>
 
     <article id="en" lang="en">
       <h1>Privacy Policy</h1>
-      <p class="meta">Last updated: December 3, 2026</p>
+      <p class="meta">Last updated: December 4, 2026</p>
 
-      <p>Rotacım is an iOS app for planning trips, routes and daily activities. This policy explains which data the app processes and where. In short: <strong>no account, no ads, no tracking</strong>; your plans stay on your device.</p>
+      <p>Rotacım is an iOS app for planning trips, routes and daily activities. This policy explains which data the app processes and where. In short: <strong>accounts are optional, no ads, no tracking</strong>. In guest mode your plans stay on your device only; with an account they are synced across your devices.</p>
 
-      <h2>1. Data stored on your device</h2>
-      <p>The trips, stops, notes, budget and expenses you create are stored only on your device, in the app's Core Data database. Rotacım does not send this data to its own servers; Rotacım has no servers and no user accounts.</p>
+      <h2>1. Guest mode: data stored on your device</h2>
+      <p>If you choose <strong>Continue as Guest</strong>, the trips, stops, notes, budget and expenses you create are stored only on your device, in the app's Core Data database. In guest mode no account (not even an anonymous one) is created and your trip data is not sent to any server.</p>
       <p>The Home Screen and Lock Screen widget keeps a small summary of this data in a shared app container on the device (App Group) so it can show your next stop. This summary never leaves the device either.</p>
 
-      <h2>2. AI trip drafts (optional)</h2>
+      <h2>2. Account and cloud sync (optional)</h2>
+      <p>If you want to sync your trips across devices, you can create an account with <strong>email and password</strong> or <strong>Sign in with Apple</strong>. When creating it, you're asked to accept the Terms of Service and, separately, to give explicit consent to the transfer of your data abroad; both start switched off. With an account:</p>
+      <ul>
+        <li><strong>Google Firebase Authentication</strong> stores your email address, optional display name, user ID (UID) and sign-in method. Rotacım never sees your password; Firebase handles it securely. With Sign in with Apple, the email Apple provides is used, which may be a private relay address.</li>
+        <li><strong>Google Cloud Firestore</strong> stores your trips, stops, notes, budget and expense records with their last-updated times, linked to your account. For a deleted trip only its ID and deletion time are kept, so your other devices can delete it too.</li>
+        <li>Proof of the agreements you gave (text version and date) is stored with your account.</li>
+        <li>Trips you created as a guest move into your account when you sign in.</li>
+        <li>Security rules make sure each user can reach only their own data. Requests are verified with App Check.</li>
+        <li>When you sign out, your account's trips are removed from that device; they stay in your account.</li>
+      </ul>
+      <p>These services' servers are located outside Türkiye. For transfers abroad and your rights, see the <a href="./kvkk.html">Data Protection Notice (KVKK)</a>.</p>
+
+      <h2>3. AI trip drafts (optional)</h2>
       <p>Creating a trip or day plan with AI is optional, and the app asks for your <strong>explicit consent</strong> the first time. If you agree, only the trip details needed for the draft are sent to Google's <strong>Gemini</strong> model through <strong>Firebase AI Logic</strong>:</p>
       <ul>
         <li>destination and cities, dates,</li>
@@ -87,34 +113,38 @@
       <p>Firebase uses <strong>App Check</strong> tokens based on Apple App Attest and a technical installation identifier to verify that requests come from the genuine Rotacım app. Google processes this data under its own terms: <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://ai.google.dev/gemini-api/terms">Gemini API Additional Terms of Service</a>, <a href="https://firebase.google.com/support/privacy">Privacy and security in Firebase</a>.</p>
       <p>You can withdraw your consent at any time with the <strong>Settings → Privacy → AI Data Sharing</strong> switch. Once withdrawn, no new request is sent and you'll be asked again the next time. Every planning feature keeps working without AI.</p>
 
-      <h2>3. Apple services</h2>
+      <h2>4. Apple services</h2>
       <ul>
         <li><strong>Apple Maps (MapKit):</strong> search text and coordinates are sent to Apple for place search, address lookup, stop verification and travel times between stops.</li>
         <li><strong>Apple Weather (WeatherKit):</strong> for days within the next 10 days, the approximate (rounded) location of that day's first stop is sent to Apple.</li>
         <li><strong>Location:</strong> if you allow it, your location is used on the device only to show where you are on the map; Rotacım doesn't store or share it.</li>
         <li><strong>Notifications:</strong> stop reminders are scheduled on the device as local notifications and are not sent to any server.</li>
+        <li><strong>Sign in with Apple:</strong> if you use it, authentication is handled by Apple, which shares your name and email (optionally hidden).</li>
       </ul>
       <p>This data is processed under the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</p>
 
-      <h2>4. Tracking, ads and analytics</h2>
+      <h2>5. Tracking, ads and analytics</h2>
       <p>Rotacım shows no ads, doesn't use the advertising identifier (IDFA), doesn't track you across other companies' apps or websites and contains no third-party analytics. Your data is not sold.</p>
 
-      <h2>5. Deleting your data</h2>
+      <h2>6. Deleting your data</h2>
       <ul>
-        <li>You can delete a stop or a trip inside the app; deleted data is removed from the device.</li>
-        <li>Deleting the app removes all trip data and the widget summary.</li>
+        <li><strong>Deleting your account:</strong> under <strong>Settings → Account → Delete Account Permanently</strong> you can permanently delete your account, all your trips in the cloud and your consent records. The trips, widget summary and pending reminders on the device are cleared too, and if you used Sign in with Apple, Rotacım's access to your Apple Account is revoked. This can't be undone.</li>
+        <li>You can delete a stop or a trip inside the app; if you're signed in, it is deleted from your other devices too.</li>
+        <li>Deleting the app removes all trip data and the widget summary from the device; your account and cloud data remain until you delete your account.</li>
         <li>Rotacım keeps no copy of AI requests; for processing on Google's side, see the Google links above.</li>
       </ul>
 
-      <h2>6. Children</h2>
+      <h2>7. Children</h2>
       <p>Rotacım is not directed at children and does not knowingly collect personal data from children.</p>
 
-      <h2>7. Changes and contact</h2>
-      <p>If this policy changes, the current version is published on this page and the date above is updated. For questions, email us at <a href="mailto:gokceemirhan24@gmail.com">gokceemirhan24@gmail.com</a> or see the <a href="./support.html">Support</a> page.</p>
+      <h2>8. Changes and contact</h2>
+      <p>If this policy changes, the current version is published on this page and the date above is updated. For questions, email us at <a href="mailto:gokceemirhan24@gmail.com">gokceemirhan24@gmail.com</a> or see the <a href="./support.html">Support</a> page. See also the <a href="./terms.html">Terms of Service</a> and the <a href="./kvkk.html">Data Protection Notice (KVKK)</a>.</p>
     </article>
   </main>
 
   <footer class="site">
+    <a href="./terms.html">Koşullar / Terms</a> ·
+    <a href="./kvkk.html">KVKK</a> ·
     <a href="./support.html">Destek / Support</a>
   </footer>
 </body>
