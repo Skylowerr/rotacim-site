@@ -2,10 +2,194 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=./support.html">
-  <title>Rotacım</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-itunes-app" content="app-id=6823117489">
+  <meta name="description" content="Rotacım — Yapay zekâ destekli kişisel gezi, rota ve günlük aktivite planlayıcı. iOS için App Store'da.">
+  <meta property="og:title" content="Rotacım — Gezi & Rota Planlama">
+  <meta property="og:description" content="Yapay zekâ ile saniyeler içinde günlük gezi rotanı oluştur; hava durumu, yürüme süreleri ve bütçeni tek çizelgede takip et.">
+  <meta property="og:image" content="https://skylowerr.github.io/rotacim-site/app-icon.png">
+  <link rel="icon" type="image/png" href="./app-icon.png">
+  <link rel="apple-touch-icon" href="./app-icon.png">
+  <title>Rotacım — Gezi &amp; Rota Planlama</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero {
+      text-align: center;
+      padding: 40px 0 28px;
+    }
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 36px;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 540px;
+      margin: 0 auto 24px;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #000000;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 12px 24px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .store-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .store-btn svg { width: 26px; height: 26px; fill: currentColor; flex-shrink: 0; }
+    .store-btn .btn-text { text-align: left; line-height: 1.15; }
+    .store-btn .btn-small { display: block; font-size: 11px; opacity: 0.85; font-weight: 500; }
+    .store-btn .btn-big { display: block; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 28px 0 32px;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+      margin-top: 8px;
+    }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="tr"] { display: none; }
+    body.en [data-lang="en"] { display: block; }
+    body.en span[data-lang="en"], body.en a[data-lang="en"] { display: inline-flex; }
+    .lang-btn {
+      cursor: pointer;
+      border: 0;
+      font: inherit;
+      font-size: 15px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 22px;
+      background: var(--surface);
+      color: var(--text);
+    }
+  </style>
 </head>
 <body>
-  <p><a href="./support.html">Rotacım Destek / Support</a> · <a href="./privacy.html">Gizlilik Politikası / Privacy Policy</a></p>
+  <header class="site">
+    <a class="brand" href="./">Rotacım</a>
+    <nav aria-label="Dil / Language">
+      <button type="button" class="lang-btn" id="btn-tr" onclick="setLang('tr')">Türkçe</button>
+      <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="app-icon" src="./app-icon.png" alt="Rotacım App Icon" width="96" height="96">
+
+      <div data-lang="tr">
+        <h1>Rotacım</h1>
+        <p>Yapay zekâ ile saniyeler içinde günlük gezi rotanı oluştur; 10 günlük hava durumu, yürüme süreleri, harita ve bütçeni tek çizelgede takip et.</p>
+        <a class="store-btn" href="https://apps.apple.com/app/id6823117489" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+          <span class="btn-text">
+            <span class="btn-small">App Store'dan İndir</span>
+            <span class="btn-big">App Store</span>
+          </span>
+        </a>
+      </div>
+
+      <div data-lang="en">
+        <h1>Rotacim</h1>
+        <p>Plan your daily travel routes in seconds with AI. Track 10-day weather forecasts, walking times, interactive maps, and trip budgets in one timeline.</p>
+        <a class="store-btn" href="https://apps.apple.com/app/id6823117489" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+          <span class="btn-text">
+            <span class="btn-small">Download on the</span>
+            <span class="btn-big">App Store</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="grid" data-lang="tr">
+      <div class="card">
+        <h3>✨ Yapay Zekâ ile Akıllı Rota</h3>
+        <p>Şehri, bütçeni, ilgi alanlarını ve özel isteklerini yaz; tek dokunuşla saat saat gezi planın hazır olsun.</p>
+      </div>
+      <div class="card">
+        <h3>☀️ Hava Durumu &amp; Yürüme Süreleri</h3>
+        <p>10 günlük hava tahmini ve duraklar arası yürüme/ulaşım sürelerini zaman çizelgende anında gör.</p>
+      </div>
+      <div class="card">
+        <h3>🗺️ Numaralı Harita &amp; Yol Tarifi</h3>
+        <p>Günlük duraklarını haritada takip et, Apple Harita puanlarını incele ve tek dokunuşla yol tarifi al.</p>
+      </div>
+      <div class="card">
+        <h3>📱 Çevrimdışı &amp; Bulut Senkronu</h3>
+        <p>İnternet yokken de planlarına eriş, Ana Ekran widget'ıyla sıradaki durağını gör ve cihazlar arasında senkronize et.</p>
+      </div>
+    </section>
+
+    <section class="grid" data-lang="en">
+      <div class="card">
+        <h3>✨ AI Trip Routes in Seconds</h3>
+        <p>Enter your city, budget, interests, and custom requests — get an hour-by-hour itinerary with one-tap refinements.</p>
+      </div>
+      <div class="card">
+        <h3>☀️ Weather &amp; Walk Times</h3>
+        <p>See 10-day Apple Weather forecasts and walking durations between every stop directly on your timeline.</p>
+      </div>
+      <div class="card">
+        <h3>🗺️ Interactive Daily Map</h3>
+        <p>Follow numbered pins on Apple Maps, view place ratings and reviews, and launch turn-by-turn directions.</p>
+      </div>
+      <div class="card">
+        <h3>📱 Offline-First &amp; Cloud Sync</h3>
+        <p>Access itineraries offline anytime, glance at your next stop with widgets, and sync securely across devices.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="links-row" data-lang="tr">
+      <a href="./support.html">Destek</a>
+      <a href="./privacy.html">Gizlilik Politikası</a>
+      <a href="./terms.html">Kullanım Koşulları</a>
+      <a href="./kvkk.html">KVKK Aydınlatma Metni</a>
+    </div>
+    <div class="links-row" data-lang="en">
+      <a href="./support.html#en">Support</a>
+      <a href="./privacy.html#en">Privacy Policy</a>
+      <a href="./terms.html#en">Terms of Use</a>
+    </div>
+    <p style="text-align:center;margin-top:16px;">© 2026 Emirhan Gökçe</p>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('en', lang === 'en');
+      document.documentElement.lang = lang;
+    }
+    if (location.hash === '#en' || (!location.hash && navigator.language && !navigator.language.toLowerCase().startsWith('tr'))) {
+      setLang('en');
+    }
+  </script>
 </body>
 </html>
